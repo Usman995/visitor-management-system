@@ -1,0 +1,21 @@
+@import "../ui/styles/globals.css";
+
+/* Scan this app's own files for Tailwind classes (the ui import handles the
+   design-system tokens + scanning of primitives/patterns/shell). */
+@source "./**/*.tsx";
+@source "../components/**/*.tsx";
+@source "../features/**/*.tsx";
+
+/*
+ * NNPC brand override. The vendored design system ships a balanced green
+ * scale; we nudge the mid/dark steps toward the NNPC Limited green so the
+ * shell rail, primary buttons and accents read on-brand. Every semantic
+ * alias points at these steps, so overriding here cascades everywhere.
+ */
+@theme {
+    --color-brand-500: #12a150;
+    --color-brand-600: #087f3c;
+    --color-brand-700: #056230;
+    --color-brand-800: #073d22;
+    --color-brand-900: #052b18;
+}
